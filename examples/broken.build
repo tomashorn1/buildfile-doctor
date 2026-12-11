@@ -1,0 +1,7 @@
+# Intentionally broken buildfile: one of each error the doctor reports.
+[uid=0 gid=0 perms=0899] /bin/ksh = ksh
+[uid=70000 gid=0] /bin/ls = ls
+bin/cp = cp
+/bin/ksh = ksh-again
++script = {
+    display_msg "this script block is never closed"
