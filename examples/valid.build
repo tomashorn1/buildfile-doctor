@@ -1,0 +1,19 @@
+# Minimal QNX boot image: kernel, shell, one startup script.
+[virtual=x86_64,bios +compress] .bootstrap = {
+    startup-bios -s64
+    PATH=/proc/boot:/bin LD_LIBRARY_PATH=/proc/boot:/lib:/dll procnto-smp-instr -v
+}
+
+[+compress] /proc/boot/libc.so.5 = libc.so.5
+/procnto-smp-instr = procnto-smp-instr
+
+[uid=0 gid=0 perms=0755] /bin/ksh = ksh
+[type=link] /bin/sh = /bin/ksh
+[uid=0 gid=0 perms=0644] /etc/system/config/display.conf = display.conf
+
++script = {
+    display_msg "Buildfile Doctor example image"
+    SYSNAME=nto
+    TERM=qansi
+    ksh &
+}
